@@ -9,11 +9,11 @@ import 'dart:io';
 /// constraints were incompatible with the drift/matrix toolchain), and l10n
 /// generation now uses intl_utils. intl_utils has no extract command, so new
 /// strings should be added directly to assets/l10n/intl_en.arb (and the other
-/// locale files), then run `dart run scripts/codegen.dart` to regenerate
+/// locale files), then run `dart run intl_utils:generate` to regenerate
 /// lib/generated/l10n.dart.
 Future<void> main() async {
   print('This script is no longer available.');
   print('To add new strings, edit the .arb files in assets/l10n/,');
-  print('then run: flutter pub run intl_utils:generate');
+  print('then run: dart run intl_utils:generate');
   exit(1);
 }
