@@ -20,8 +20,15 @@ class MatrixRtcDataChannel implements DataChannel {
     channel.onMessage = receivedMessageCallback;
 
     if (purpose == null && channel.label != null) {
-      var metadata = session.session.getRemoteSDPStreamMetadata(channel.label!);
-      purpose = metadata?.purpose;
+      // The upstream SDK (>= v7) no longer exposes remote SDP stream
+      // metadata, so the sending commet client encodes the purpose in the
+      // data channel label ("<purpose>/<uuid>"). Channels from older
+      // clients (bare uuid) can't be resolved and keep a null purpose.
+      var label = channel.label!;
+      var separator = label.indexOf('/');
+      if (separator > 0) {
+        purpose = label.substring(0, separator);
+      }
     }
 
     if (purpose == null) {

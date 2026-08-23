@@ -6,8 +6,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 version: 1.0.0+1
 
-environment: 
-  sdk: '>=3.6.0 <4.0.0'
+environment:
+  sdk: '>=3.8.0 <4.0.0'
 resolution: workspace
 
 
@@ -30,10 +30,10 @@ dependencies:
 dependency_overrides:
   # https://github.com/SimformSolutionsPvtLtd/flutter_calendar_view/pull/496
   # https://github.com/SimformSolutionsPvtLtd/flutter_calendar_view/pull/384
-  calendar_view: 
+  calendar_view:
     git: https://github.com/commetchat/flutter_calendar_view.git
     # path: ../../../flutter_calendar_view
-    
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -42,5 +42,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  assets: 
+  assets:
     - assets/app_icon/

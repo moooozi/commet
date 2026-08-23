@@ -24,10 +24,12 @@ class MatrixRTCDataChannelComponent
   @override
   Future<DataChannel?> createDataChannel(VoipSession session,
       {required String purpose}) async {
-    var uuid = const Uuid();
-    var label = uuid.v4();
-
     var sesh = session as MatrixVoipSession;
+    // Encode the purpose in the label so the receiving commet client can
+    // recover it without access to the SDK's (private) remote SDP stream
+    // metadata. The label is also the metadata stream id, so older commet
+    // clients can still resolve it via the metadata map.
+    var label = '$purpose/${const Uuid().v4()}';
     var channel = await sesh.session.pc
         ?.createDataChannel(label, RTCDataChannelInit()..id = 1337);
 

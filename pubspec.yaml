@@ -7,5 +7,6 @@ workspace:
   - tiamat
   - widgets/matrix_widget_api
   - widgets/calendar
+  - packages/matrix_dart_sdk_drift_db
 dependencies:
   iso_duration: ^0.1.1

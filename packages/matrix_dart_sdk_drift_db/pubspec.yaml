@@ -1,0 +1,28 @@
+name: matrix_dart_sdk_drift_db
+description: "Drift database implementation for the matrix dart sdk."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: ">=1.17.0"
+resolution: workspace
+
+dependencies:
+  drift: ^2.34.0
+  flutter:
+    sdk: flutter
+  matrix:
+    git:
+      url: https://github.com/famedly/matrix-dart-sdk.git
+      ref: v10.2.1
+  path: ^1.9.0
+  path_provider: ^2.1.3
+
+dev_dependencies:
+  drift_dev: ^2.28.2
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  test: ^1.15.7
+  build_runner: ^2.4.10
