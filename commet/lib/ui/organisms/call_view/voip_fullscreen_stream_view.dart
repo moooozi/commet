@@ -1,8 +1,10 @@
 import 'package:commet/client/components/rtc_screen_share_annotation/rtc_screen_share_annotation_component.dart';
 import 'package:commet/client/components/voip/voip_session.dart';
 import 'package:commet/client/components/voip/voip_stream.dart';
+import 'package:commet/config/platform_utils.dart';
 import 'package:commet/ui/organisms/call_view/voip_stream_view.dart';
 import 'package:flutter/material.dart';
+import 'package:window_manager/window_manager.dart';
 
 import 'package:tiamat/tiamat.dart' as tiamat;
 
@@ -20,13 +22,38 @@ class VoipFullscreenStreamView extends StatefulWidget {
 class _VoipFullscreenStreamViewState extends State<VoipFullscreenStreamView> {
   RTCScreenShareAnnotationSession? annotationSession;
   RTCScreenShareAnnotationComponent? component;
+  bool _changedWindowFullscreen = false;
+
   @override
   void initState() {
     component =
         widget.session.client.getComponent<RTCScreenShareAnnotationComponent>();
 
     annotationSession = component?.getExistingSession(widget.session);
+    enterWindowFullscreen();
     super.initState();
+  }
+
+  Future<void> enterWindowFullscreen() async {
+    if (!(PlatformUtils.isWindows || PlatformUtils.isLinux)) return;
+
+    if (await windowManager.isFullScreen()) return;
+
+    await windowManager.setFullScreen(true);
+
+    if (mounted) {
+      _changedWindowFullscreen = true;
+    } else {
+      await windowManager.setFullScreen(false);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_changedWindowFullscreen) {
+      windowManager.setFullScreen(false);
+    }
+    super.dispose();
   }
 
   @override
@@ -40,6 +67,7 @@ class _VoipFullscreenStreamViewState extends State<VoipFullscreenStreamView> {
               child: VoipStreamView(
                 widget.stream,
                 widget.session,
+                fit: BoxFit.contain,
                 canFullscreen: false,
               ),
               onHover: (event) {
@@ -59,6 +87,10 @@ class _VoipFullscreenStreamViewState extends State<VoipFullscreenStreamView> {
         Padding(
           padding: const EdgeInsets.all(8),
           child: Wrap(spacing: 5, children: [
+            tiamat.CircleButton(
+              icon: Icons.fullscreen_exit,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
             if (component != null)
               tiamat.CircleButton(
                 icon: Icons.mouse,

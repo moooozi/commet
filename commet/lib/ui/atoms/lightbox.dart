@@ -224,6 +224,18 @@ class _LightboxState extends State<Lightbox> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.customWidget != null) {
+      return GestureDetector(
+        onTap: () {
+          dismiss();
+        },
+        child: Container(
+          color: Colors.black,
+          child: widget.customWidget,
+        ),
+      );
+    }
+
     return GestureDetector(
       onTap: () {
         dismiss();
