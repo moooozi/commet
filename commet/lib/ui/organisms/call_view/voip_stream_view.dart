@@ -106,8 +106,8 @@ class _VoipStreamViewState extends State<VoipStreamView>
                     ),
                   ),
                 if (widget.canFullscreen &&
-                        widget.stream.type == VoipStreamType.video ||
-                    widget.stream.type == VoipStreamType.screenshare)
+                    (widget.stream.type == VoipStreamType.video ||
+                        widget.stream.type == VoipStreamType.screenshare))
                   SizedBox(
                     width: 40,
                     height: 40,
