@@ -23,8 +23,9 @@ class UnicodeEmojiBuilder implements Builder {
         (json.decode(await buildStep.readAsString(inputId)) as List<dynamic>);
     Map<int, List<UnicodeEmojiData>> packs = {};
 
-    String shortcodesString =
-        await File("assets/emoji_data/shortcodes/en.json").readAsString();
+    final shortcodeId = AssetId(
+        inputId.package, "assets/emoji_data/shortcodes/en.json");
+    String shortcodesString = await buildStep.readAsString(shortcodeId);
     Map<String, dynamic> shortCodes = jsonDecode(shortcodesString);
 
     for (var e in data) {
